@@ -1,0 +1,76 @@
+<div class="container-fluid px-4 py-4 dashboard-root" [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-outline-secondary btn-sm" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left me-2"></i> Back
+      </button>
+      <h4 class="mb-0">
+        {{ customer?.customerName || 'Customer' }} - Portfolio
+      </h4>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger py-2">{{ errorMessage }}</div>
+
+  <div class="card table-card">
+    <div class="table-responsive table-wrap">
+      <table class="table table-borderless align-middle mb-0 custom-table">
+        <thead class="table-head">
+          <tr class="header-row"  style="z-index: 100;">
+            <th>SR.</th>
+            <th>STOCKID</th>
+            <th>STOCKS</th>
+            <th>LOT</th>
+            <th>PURCHESDATE</th>
+            <th>PURCHESPrice</th>
+            <th>Quantity</th>
+            <th>ValueInvested</th>
+            <th>CURRENTVALUE</th>
+            <th>Profit & Loss</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of portfolio; let i = index" [ngClass]="{
+                'alt-pink': i % 5 === 0,
+                'alt-lilac': i % 5 === 1,
+                'alt-blue': i % 5 === 2,
+                'alt-green': i % 5 === 3,
+                'alt-yellow': i % 5 === 4
+              }">
+            <td class="text-muted small">{{ i + 1 }}</td>
+            <td class="fw-semibold small">{{ p.stockId }}</td>
+            <td class="small">{{ p.ticker }}</td>
+            <td class="small">{{ p.lot }}</td>
+            <td class="small">{{ p.purchaseDate }}</td>
+            <td class="small">{{ p.purchasePrice | number:'1.0-2' }}</td>
+            <td class="small">{{ p.quantityOfStocks }}</td>
+            <td class="small">{{ p.investedAmount | number:'1.0-2' }}</td>
+            <td class="small">{{ p.currentValueInr | number:'1.0-2' }}</td>
+            <td
+              class="small"
+              [ngClass]="{
+                'text-success': p.totalPL > 0,
+                'text-danger': p.totalPL < 0
+              }"
+            >
+              {{ p.totalPL | number:'1.0-2' }}
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && portfolio.length === 0">
+            <td colspan="10" class="text-center py-4 text-muted">
+              No portfolio data found for this customer
+            </td>
+          </tr>
+          <tr *ngIf="loading">
+            <td colspan="10" class="text-center py-4 text-muted">
+              Loading portfolio...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

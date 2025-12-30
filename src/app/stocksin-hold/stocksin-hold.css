@@ -1,0 +1,610 @@
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+
+:root {
+  --bg: #f7f9fb;
+  --card-radius: 12px;
+  --muted: #6c757d;
+  --thead-bg: #fff;
+  --thead-border: rgba(0, 0, 0, 0.06);
+}
+
+
+.dashboard-root:not(.dark-mode) .table-card {
+  background: #fff;
+}
+
+.dashboard-root:not(.dark-mode) .table-card table thead tr,
+.dashboard-root:not(.dark-mode) .custom-table thead .header-row th {
+  background-color: #f5f5f5;
+  color: #6a7178;
+}
+
+.dashboard-root:not(.dark-mode) .filter-row th {
+  background-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.dashboard-root:not(.dark-mode) .filter-row input,
+.dashboard-root:not(.dark-mode) .filter-row .form-control,
+.dashboard-root:not(.dark-mode) .filter-row .form-control-sm {
+  background-color: #ffffff !important;
+  border-color: #ced4da !important;
+  color: #000000 !important;
+}
+
+.dashboard-root:not(.dark-mode) .filter-row input:focus,
+.dashboard-root:not(.dark-mode) .filter-row .form-control:focus,
+.dashboard-root:not(.dark-mode) .filter-row .form-control-sm:focus {
+  background-color: #ffffff !important;
+  border-color: #6366f1 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.dashboard-root:not(.dark-mode) .filter-row input::placeholder {
+  color: #6c757d !important;
+}
+
+
+/* container */
+.dashboard-root {
+  color: #24303a;
+  transition: background-color 0.3s;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   DARK MODE OVERRIDES
+   Using .dashboard-root.dark-mode selector
+   ========================================= */
+
+.dashboard-root.dark-mode {
+  background-color: #121212 !important;
+  color: #e0e0e0;
+}
+
+.dashboard-root.dark-mode h4 {
+  color: #ffffff;
+}
+
+/* Table Card */
+.dashboard-root.dark-mode .table-card {
+  background-color: #1e1e1e !important;
+  border-color: #333;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Table Header - Force white background and black text even in dark mode */
+.dashboard-root.dark-mode .table-card table thead tr,
+.dashboard-root.dark-mode .custom-table thead .header-row th {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dashboard-root.dark-mode .filter-row th {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  position: sticky;
+  top: 44px;
+  z-index: 9;
+}
+
+/* Filter Row Inputs - White background with black text in dark mode */
+.dashboard-root.dark-mode .filter-row input,
+.dashboard-root.dark-mode .filter-row .form-control,
+.dashboard-root.dark-mode .filter-row .form-control-sm {
+  background-color: #ffffff !important;
+  border: 1px solid #ced4da !important;
+  color: #000000 !important;
+}
+
+.dashboard-root.dark-mode .filter-row input:focus,
+.dashboard-root.dark-mode .filter-row .form-control:focus,
+.dashboard-root.dark-mode .filter-row .form-control-sm:focus {
+  background-color: #ffffff !important;
+  border-color: #6366f1 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.dashboard-root.dark-mode .filter-row input::placeholder {
+  color: #6c757d !important;
+}
+
+.dashboard-root.dark-mode .filter-row input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0) !important;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.dashboard-root.dark-mode .filter-row input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.7;
+}
+
+/* Table Body */
+.dashboard-root.dark-mode .custom-table tbody tr {
+  border-bottom: 1px solid #333;
+  background-color: #1e1e1e !important;
+}
+
+.dashboard-root.dark-mode .custom-table tbody tr:hover {
+  background-color: #333 !important;
+}
+
+/* Table Cells & Content */
+.dashboard-root.dark-mode .custom-table td,
+.dashboard-root.dark-mode .small,
+.dashboard-root.dark-mode .text-muted,
+.dashboard-root.dark-mode td {
+  color: #d0d0d0 !important;
+  background-color: transparent !important;
+}
+
+.dashboard-root.dark-mode .fw-semibold {
+  color: #fff !important;
+}
+
+/* Input Fields */
+.dashboard-root.dark-mode input,
+.dashboard-root.dark-mode .form-control,
+.dashboard-root.dark-mode .form-control-sm {
+  background-color: #1e1e1e !important;
+  border: 1px solid #444 !important;
+  color: #ffffff !important;
+}
+
+.dashboard-root.dark-mode input:focus,
+.dashboard-root.dark-mode .form-control:focus,
+.dashboard-root.dark-mode .form-control-sm:focus {
+  background-color: #1e1e1e !important;
+  border-color: #6366f1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.dashboard-root.dark-mode input::placeholder {
+  color: #888 !important;
+}
+
+.dashboard-root.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.dashboard-root.dark-mode input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.8;
+}
+
+/* Override Alternating Row Colors */
+/* Important: Ensure these background override the default light pastel colors */
+.dashboard-root.dark-mode .alt-pink {
+  background: rgba(245, 12, 160, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-lilac {
+  background: rgba(132, 150, 255, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-blue {
+  background: rgba(30, 152, 252, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-green {
+  background: rgba(30, 252, 67, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-yellow {
+  background: rgba(255, 226, 61, 0.05) !important;
+}
+
+
+/* card */
+.table-card {
+  margin: 8px auto 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 30px rgba(40, 50, 70, 0.04);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.table-card table thead tr {
+  position: sticky;
+  top: 0;
+}
+
+/* table */
+.table-wrap {
+  max-height: 72vh;
+  overflow-x: auto;   /* ✅ horizontal scroll */
+  overflow-y: auto;   /* ✅ vertical scroll */
+  width: 100%;
+}
+
+
+.custom-table {
+  min-width: 1400px;   /* ✅ force horizontal scroll */
+  width: max-content; /* table grows with columns */
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 auto;
+  table-layout: auto;
+}
+
+/* shared cell styles */
+.custom-table thead th,
+.custom-table tbody td {
+  box-sizing: border-box;
+  white-space: nowrap;
+  
+}
+
+
+
+/* header */
+.custom-table thead .header-row th {
+  background: var(--thead-bg);
+  z-index: 5;
+  border-bottom: 1px solid var(--thead-border);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #6a7178;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Profit/Loss colors in DARK MODE */
+.dashboard-root.dark-mode td.text-success {
+  color: #4ade80 !important;  /* soft green */
+  font-weight: 600;
+}
+
+.dashboard-root.dark-mode td.text-danger {
+  color: #f87171 !important;  /* soft red */
+  font-weight: 600;
+}
+
+/* filter row */
+.filter-row th {
+  background: #fafbfd;
+  position: sticky;
+  top: 44px;
+  z-index: 4;
+  padding: 8px 6px;
+}
+
+
+.filter-row input {
+  border-radius: 8px;
+  height: 34px;
+}
+
+/* tbody */
+.custom-table tbody tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  height: 58px;
+}
+
+.custom-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* customer column */
+.col-customer {
+  min-width: 100px;
+  font-weight: 600;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  /* text-overflow: ellipsis; */
+}
+
+/* Fix for filter dropdown being clipped in header */
+th.col-customer {
+  overflow: visible !important;
+}
+
+
+/* pastel alternating rows (5 variants) */
+.alt-pink {
+  background: rgba(245, 240, 255, 0.7);
+}
+
+/* lilac-ish */
+.alt-lilac {
+  background: rgba(242, 245, 255, 0.6);
+}
+
+/* very light blue */
+.alt-blue {
+  background: rgba(238, 249, 255, 0.5);
+}
+
+/* faint blue */
+.alt-green {
+  background: rgba(226, 255, 230, 0.6);
+}
+
+/* faint green */
+.alt-yellow {
+  background: rgba(255, 250, 224, 0.6);
+}
+
+/* faint yellow */
+
+/* Hover */
+.custom-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* smaller text */
+.small {
+  font-size: 14px;
+  color: #334155;
+}
+
+.fw-semibold {
+  font-weight: 600;
+  color: #0f1724;
+}
+
+/* Inputs */
+.form-control-sm {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+/* Professional Scrollbar Styling */
+.table-wrap::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #5d87ff, #49beff);
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4a75e6, #3aa8e6);
+}
+
+/* Firefox scrollbar */
+.table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: #5d87ff #f1f1f1;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .table-wrap {
+    max-height: none;
+  }
+
+  .custom-table {
+    min-width: 1400px;
+  }
+
+  .custom-table thead .header-row th,
+  .custom-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-table {
+    min-width: 1200px;
+  }
+
+  .custom-table thead .header-row th,
+  .custom-table td {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   LIGHT MODE STYLES
+   ========================================= */
+
+.dashboard-root:not(.dark-mode) .table-card {
+  background: #fff;
+}
+
+.dashboard-root:not(.dark-mode) .table-card table thead tr {
+  background-color: #f5f5f5;
+}
+
+/* =========================================
+   DARK MODE OVERRIDES
+   Using .dashboard-root.dark-mode selector
+   ========================================= */
+
+.dashboard-root.dark-mode {
+  background-color: #121212 !important;
+  color: #e0e0e0;
+}
+
+.dashboard-root h4 {
+  color: #24303a;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-root.dark-mode h4 {
+  color: #ffffff;
+}
+
+/* Table Card */
+.dashboard-root.dark-mode .table-card {
+  background-color: #1e1e1e !important;
+  border-color: #333;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Table Header */
+.dashboard-root.dark-mode .table-card table thead tr,
+.dashboard-root.dark-mode .custom-table thead .header-row th {
+  background-color: #f5f5f5 !important;
+  color: #6a7178 !important;
+  border-bottom: 1px solid #444;
+}
+
+.dashboard-root.dark-mode .filter-row th {
+  background-color: #2c2c2c !important;
+}
+
+/* Table Body */
+.dashboard-root.dark-mode .custom-table tbody tr {
+  border-bottom: 1px solid #333;
+  background-color: #1e1e1e !important;
+}
+
+.dashboard-root.dark-mode .custom-table tbody tr:hover {
+  background-color: #333 !important;
+}
+
+/* Table Cells & Content */
+.dashboard-root.dark-mode .custom-table td,
+.dashboard-root.dark-mode .small,
+.dashboard-root.dark-mode .text-muted,
+.dashboard-root.dark-mode td {
+  color: #d0d0d0 !important;
+  background-color: transparent !important;
+}
+
+/* P/L Color coding in dark mode */
+.dashboard-root.dark-mode .text-success {
+  color: #4ade80 !important;
+  font-weight: 600;
+}
+
+.dashboard-root.dark-mode .text-danger {
+  color: #f87171 !important;
+  font-weight: 600;
+}
+
+.dashboard-root.dark-mode .fw-semibold {
+  color: #fff !important;
+}
+
+/* Input Fields */
+.dashboard-root.dark-mode input,
+.dashboard-root.dark-mode .form-control,
+.dashboard-root.dark-mode .form-control-sm {
+  background-color: #2c2c2c !important;
+  border: 1px solid #444 !important;
+  color: #fff !important;
+}
+
+.dashboard-root.dark-mode input::placeholder {
+  color: #888 !important;
+}
+
+/* Override Alternating Row Colors */
+/* Important: Ensure these background override the default light pastel colors */
+.dashboard-root.dark-mode .alt-pink {
+  background: rgba(245, 12, 160, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-lilac {
+  background: rgba(132, 150, 255, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-blue {
+  background: rgba(30, 152, 252, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-green {
+  background: rgba(30, 252, 67, 0.05) !important;
+}
+
+.dashboard-root.dark-mode .alt-yellow {
+  background: rgba(255, 226, 61, 0.05) !important;
+}
+
+/* Dark Mode Scrollbar */
+.dashboard-root.dark-mode .table-wrap::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 10px;
+}
+
+.dashboard-root.dark-mode .table-wrap::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #5d87ff, #49beff);
+  border-radius: 10px;
+  border: 2px solid #1e1e1e;
+}
+
+.dashboard-root.dark-mode .table-wrap::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4a75e6, #3aa8e6);
+}
+
+.dashboard-root.dark-mode .table-wrap {
+  scrollbar-color: #5d87ff #1e1e1e;
+}
+
+
+/* Classy Filter Dropdown */
+.filter-dropdown {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode support for filter dropdown */
+
+/* Filter List Styles */
+.filter-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.filter-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.filter-item:hover {
+  background-color: #f3f4f6;
+  color: #000;
+}
+
+/* Dark mode list hover */
+.dashboard-root.dark-mode .filter-item:hover {
+  background-color: #444;
+  color: #fff;
+}
+

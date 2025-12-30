@@ -1,0 +1,863 @@
+:root {
+  --card-radius: 12px;
+  --blue-bg: #eef7ff;
+  --blue-border: #cfe9ff;
+  --red-bg: #fff1f1;
+  --red-border: #ffd7d7;
+  --light-bg: #f3f7fb;
+  --text-dark: #222831;
+  --muted: #7b8794;
+}
+/* REMOVE */
+.header-logo {
+  height: 70px;
+  width: 100%;
+}/* BRAND LOGO (ICON BASED) */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5d87ff, #49beff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 6px 18px rgba(93, 135, 255, 0.35);
+}
+
+.logo-img{
+  width: 200px;
+  height: auto;
+}
+.user-menu {
+  cursor: pointer;
+}
+
+.user-dropdown {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: #fff;
+  min-width: 160px;
+  padding: 6px 0;
+  z-index: 1000;
+}
+
+.dark-mode .user-dropdown {
+  background: #1f1f1f;
+  color: #fff;
+}
+
+.user-dropdown .dropdown-item {
+  width: 100%;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.user-dropdown .dropdown-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .user-dropdown .dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: 0.3px;
+}
+
+.brand-name .accent {
+  color: #5d87ff;
+}
+
+.brand-tag {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Hover effect */
+.brand:hover .brand-icon {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(93, 135, 255, 0.45);
+  transition: all 0.2s ease;
+}
+.topbar-root.dark-mode .brand-name {
+  color: #ffffff;
+}
+
+.topbar-root.dark-mode .brand-tag {
+  color: #b0b0b0;
+}
+
+.topbar-root.dark-mode .brand-icon {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+
+
+/* Removed the hardcoded .icon styles that caused misalignment */
+.icon {
+  cursor: pointer;
+}
+
+/* Logo Styling */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 70px;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* container */
+.topbar-root {
+  background: #ffffff;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* left-block keeps avatar+stats aligned */
+.left-block {
+  align-items: center;
+}
+
+/* user block */
+.user-block .avatar-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5d87ff, #49beff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 24px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border: 2px solid #fff;
+}
+
+.user-block .avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border: 2px solid #fff;
+}
+
+.user-name {
+  font-size: 16px;
+  color: var(--text-dark);
+  transition: color 0.3s;
+  font-weight: 600;
+}
+
+
+
+/* stats wrapper */
+.stats-wrap {
+  align-items: center;
+}
+
+/* stat card common */
+.stat-card {
+  min-width: 0px;
+  height: 55px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  color: #fff;
+  /* Default text white for better contrast on vibrant colors */
+}
+
+.stat-card .stat-count {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  min-width: 30px;
+  text-align: left;
+}
+
+.stat-card .stat-value {
+  font-size: 24px;
+  /* Larger font for number */
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.95;
+  margin: 0;
+  flex: 1;
+  /* Reset margins */
+}
+
+/* color variants - Flat Vibrant Colors */
+.stat-blue {
+  background-color: #5d87ff;
+  /* Vibrant Blue */
+  color: #ffffff;
+}
+
+.stat-red {
+  background-color: #ff5b88;
+  /* Soft Red/Pink */
+  color: #ffffff;
+}
+
+.stat-light {
+  background-color: #13deb9;
+  /* Cyan/Teal */
+  color: #ffffff;
+}
+
+.stat-green {
+  background-color: #49beff;
+  /* Sky Blue */
+  color: #ffffff;
+}
+
+/* right actions */
+.actions .btn-sm {
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.active-stat {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+/* spacing for smaller screens */
+@media (max-width: 1000px) {
+  .stats-wrap {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    min-width: 140px;
+    height: auto;
+    padding: 12px;
+  }
+
+  .stat-card .stat-count {
+    font-size: 18px;
+  }
+
+  .stat-card .stat-label {
+    font-size: 13px;
+  }
+}
+
+/* DARK MODE STYLES using .topbar-root.dark-mode */
+.topbar-root.dark-mode {
+  background-color: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+.topbar-root.dark-mode .user-name {
+  color: #ffffff !important;
+}
+
+/* Ensure icons, explicitly the bell within .icon, are white in dark mode */
+.topbar-root.dark-mode .icon {
+  color: #ffffff !important;
+}
+
+.topbar-root.dark-mode .icon i {
+  color: #ffffff !important;
+}
+
+
+/* Update stat cards for dark mode (descendant) */
+.topbar-root.dark-mode .stat-card {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.topbar-root.dark-mode .stat-blue {
+  background-color: #5d87ff;
+  color: #ffffff;
+}
+
+.topbar-root.dark-mode .stat-red {
+  background-color: #ff5b88;
+  color: #ffffff;
+}
+
+.topbar-root.dark-mode .stat-light {
+  background-color: #13deb9;
+  color: #ffffff;
+}
+
+.topbar-root.dark-mode .stat-green {
+  background-color: #49beff;
+  color: #ffffff;
+}
+
+/* Dark mode for router outlet container and body */
+.topbar-root.dark-mode~div,
+body.dark-mode,
+html.dark-mode {
+  background-color: #121212 !important;
+}
+
+/* .custom-modal-backdrop updated for scroll handling */
+.custom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  /* soft dark overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  /* Removed overflow: hidden to allow scrolling */
+}
+
+/* Dark mode backdrop - more transparent to show page background */
+.topbar-root.dark-mode~.custom-modal-backdrop,
+body.dark-mode .custom-modal-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* .modal-wrapper is the white card that scrolls */
+.modal-wrapper,
+.custom-modal-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  /* limit height */
+  overflow-y: auto;
+  /* scroll if content is tall */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  padding: 0;
+}
+
+/* The actual card inside the wrapper */
+.custom-modal-card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+/* Dark mode for modal - Add Customer Form */
+.topbar-root.dark-mode .custom-modal-wrapper {
+  background: #1e1e1e !important;
+  border: 1px solid #444;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+
+.topbar-root.dark-mode .custom-modal-card {
+  background: #1e1e1e !important;
+  color: #e0e0e0;
+}
+
+.topbar-root.dark-mode .custom-modal-card h5 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card label,
+.topbar-root.dark-mode .custom-modal-card .form-label {
+  color: #d0d0d0 !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .form-control,
+.topbar-root.dark-mode .custom-modal-card .form-select {
+  background-color: #2c2c2c !important;
+  border-color: #444 !important;
+  color: #ffffff !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .form-control:focus,
+.topbar-root.dark-mode .custom-modal-card .form-select:focus {
+  background-color: #2c2c2c !important;
+  border-color: #6366f1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .form-control::placeholder {
+  color: #888 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .form-control[readonly] {
+  background-color: #252525 !important;
+  color: #b0b0b0 !important;
+  cursor: not-allowed;
+}
+
+.topbar-root.dark-mode .custom-modal-card .input-group-text {
+  background-color: #2c2c2c !important;
+  border-color: #444 !important;
+  color: #d0d0d0 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-outline-secondary {
+  color: #d0d0d0 !important;
+  border-color: #444 !important;
+  background-color: #2c2c2c !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-outline-secondary:hover {
+  background-color: #333 !important;
+  color: #ffffff !important;
+  border-color: #555 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none;
+  color: #ffffff;
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-primary:hover {
+  background: linear-gradient(135deg, #5a5dd9 0%, #7c4ae6 100%);
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.topbar-root.dark-mode .custom-modal-card .btn-outline-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Alert messages in dark mode */
+.topbar-root.dark-mode .custom-modal-card .alert-success {
+  background-color: rgba(40, 167, 69, 0.2) !important;
+  border-color: rgba(40, 167, 69, 0.5) !important;
+  color: #4ade80 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .alert-danger {
+  background-color: rgba(220, 53, 69, 0.2) !important;
+  border-color: rgba(220, 53, 69, 0.5) !important;
+  color: #f87171 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .text-danger {
+  color: #f87171 !important;
+}
+
+.topbar-root.dark-mode .custom-modal-card .small {
+  color: #d0d0d0 !important;
+}
+
+/* Select dropdown arrow in dark mode */
+.topbar-root.dark-mode .custom-modal-card .form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d0d0d0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+/* Date input calendar icon in dark mode */
+.topbar-root.dark-mode .custom-modal-card input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.topbar-root.dark-mode .custom-modal-card input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.8;
+}
+
+/* Modal scrollbar in dark mode */
+.topbar-root.dark-mode .custom-modal-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.topbar-root.dark-mode .custom-modal-wrapper::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 4px;
+}
+
+.topbar-root.dark-mode .custom-modal-wrapper::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 4px;
+}
+
+.topbar-root.dark-mode .custom-modal-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.topbar-root.dark-mode .custom-modal-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: #444 #1e1e1e;
+}
+
+/* Light mode defaults */
+.custom-modal-card h5,
+.modal-wrapper h5 {
+  color: #000000;
+  font-weight: 700;
+}
+
+.custom-modal-card label,
+.modal-wrapper label,
+.custom-modal-card .form-label,
+.modal-wrapper .form-label {
+  color: #000000;
+  font-weight: 600;
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+  position: absolute;
+  top: 40px;
+  right: -10px;
+  width: 320px;
+  background: #fff;
+  z-index: 1050;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: default;
+  font-size: 14px;
+}
+
+.last-no-mb:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Dark Mode for Notification */
+.dark-mode .notification-dropdown {
+  background: #1e1e1e;
+  border-color: #444;
+  color: #fff;
+}
+
+/* Use .topbar-root.dark-mode ancestor for stronger specificity if needed, 
+   but standard .dark-mode classes might be enough if applied to body/container */
+.topbar-root.dark-mode .notification-dropdown {
+  background: #1e1e1e;
+  border-color: #444;
+  color: #fff;
+}
+
+.topbar-root.dark-mode .notify-header {
+  border-bottom-color: #444 !important;
+}
+
+.topbar-root.dark-mode .notify-body .border-bottom {
+  border-bottom-color: #444 !important;
+}
+
+.topbar-root.dark-mode .text-muted {
+  color: #aaa !important;
+}
+
+.topbar-root.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Bell Ringing Animation */
+@keyframes bell-ring {
+  0% {
+    transform: rotate(0);
+  }
+
+  10% {
+    transform: rotate(30deg);
+  }
+
+  20% {
+    transform: rotate(-28deg);
+  }
+
+  30% {
+    transform: rotate(34deg);
+  }
+
+  40% {
+    transform: rotate(-32deg);
+  }
+
+  50% {
+    transform: rotate(30deg);
+  }
+
+  60% {
+    transform: rotate(-28deg);
+  }
+
+  70% {
+    transform: rotate(34deg);
+  }
+
+  80% {
+    transform: rotate(-32deg);
+  }
+
+  90% {
+    transform: rotate(30deg);
+  }
+
+  100% {
+    transform: rotate(0);
+  }
+}
+
+
+.bell-ringing {
+  animation: bell-ring 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  transform-origin: top center;
+  color: #0d6efd !important;
+  /* Optional: highlight color when ringing */
+}
+
+/* Notification Badge */
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: bold;
+  z-index: 10;
+  min-width: 18px;
+  text-align: center;
+  line-height: 14px;
+  border: 2px solid white;
+}
+
+.topbar-root.dark-mode .notification-badge {
+  border-color: #121212;
+}
+/* =========================================
+   GLOBAL DARK MODE FOR ALL CUSTOM MODALS
+   ========================================= */
+
+   .dark-mode.custom-modal-backdrop {
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .dark-mode .custom-modal-wrapper {
+    background: #1e1e1e !important;
+    border: 1px solid #444;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+  }
+  
+  .dark-mode .custom-modal-card {
+    background: #1e1e1e !important;
+    color: #e0e0e0 !important;
+  }
+  
+  /* Titles */
+  .dark-mode .custom-modal-card h5 {
+    color: #ffffff !important;
+    font-weight: 700;
+  }
+  
+  /* Labels */
+  .dark-mode .custom-modal-card label,
+  .dark-mode .custom-modal-card .form-label {
+    color: #d0d0d0 !important;
+  }
+  
+  /* Inputs & selects */
+  .dark-mode .custom-modal-card .form-control,
+  .dark-mode .custom-modal-card .form-select {
+    background-color: #2c2c2c !important;
+    border-color: #444 !important;
+    color: #ffffff !important;
+  }
+  
+  .dark-mode .custom-modal-card .form-control::placeholder {
+    color: #888 !important;
+  }
+  
+  .dark-mode .custom-modal-card .form-control:focus,
+  .dark-mode .custom-modal-card .form-select:focus {
+    background-color: #2c2c2c !important;
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+  }
+  
+  /* Input group icons (₹, search) */
+  .dark-mode .custom-modal-card .input-group-text {
+    background-color: #2c2c2c !important;
+    border-color: #444 !important;
+    color: #d0d0d0 !important;
+  }
+  
+  /* Readonly fields */
+  .dark-mode .custom-modal-card .form-control[readonly] {
+    background-color: #252525 !important;
+    color: #aaa !important;
+  }
+  
+  /* Close button */
+  .dark-mode .custom-modal-card .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
+  
+  /* Buttons */
+  .dark-mode .custom-modal-card .btn-outline-secondary {
+    background-color: #2c2c2c !important;
+    border-color: #444 !important;
+    color: #d0d0d0 !important;
+  }
+  
+  .dark-mode .custom-modal-card .btn-outline-secondary:hover {
+    background-color: #3a3a3a !important;
+    color: #fff !important;
+  }
+  
+  .dark-mode .custom-modal-card .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    color: #fff;
+  }
+  
+  .dark-mode .custom-modal-card .btn-primary:disabled {
+    opacity: 0.6;
+  }
+  
+  /* Dropdown inside modal (customer search) */
+  .dark-mode .custom-modal-card .position-absolute.bg-white {
+    background: #2c2c2c !important;
+    color: #fff !important;
+    border: 1px solid #444;
+  }
+  
+  .dark-mode .custom-modal-card .position-absolute .p-2:hover {
+    background: #3a3a3a !important;
+  }
+  
+  /* Date icon */
+  .dark-mode .custom-modal-card input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+  
+  /* Scrollbar */
+  .dark-mode .custom-modal-wrapper::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .dark-mode .custom-modal-wrapper::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+  
+  .dark-mode .custom-modal-wrapper::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+  }
+  
+  .dark-mode .custom-modal-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  /* =========================================
+   FORCE DARK MODE FOR ALL CUSTOM MODALS
+   ========================================= */
+
+.custom-modal-backdrop.dark-mode {
+  background: rgba(0, 0, 0, 0.7) !important;
+}
+
+.custom-modal-backdrop.dark-mode .custom-modal-wrapper {
+  background: #1e1e1e !important;
+  border: 1px solid #444 !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+.custom-modal-backdrop.dark-mode .custom-modal-card {
+  background: #1e1e1e !important;
+  color: #e0e0e0 !important;
+}
+
+/* Title */
+.custom-modal-backdrop.dark-mode h5 {
+  color: #ffffff !important;
+}
+
+/* Labels */
+.custom-modal-backdrop.dark-mode label,
+.custom-modal-backdrop.dark-mode .form-label {
+  color: #d0d0d0 !important;
+}
+
+/* Inputs & selects */
+.custom-modal-backdrop.dark-mode .form-control,
+.custom-modal-backdrop.dark-mode .form-select {
+  background-color: #2c2c2c !important;
+  border-color: #444 !important;
+  color: #ffffff !important;
+}
+
+.custom-modal-backdrop.dark-mode .form-control::placeholder {
+  color: #888 !important;
+}
+
+/* Input group */
+.custom-modal-backdrop.dark-mode .input-group-text {
+  background-color: #2c2c2c !important;
+  border-color: #444 !important;
+  color: #d0d0d0 !important;
+}
+
+/* Buttons */
+.custom-modal-backdrop.dark-mode .btn-outline-secondary {
+  background-color: #2c2c2c !important;
+  border-color: #444 !important;
+  color: #d0d0d0 !important;
+}
+
+.custom-modal-backdrop.dark-mode .btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+/* Close icon */
+.custom-modal-backdrop.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}

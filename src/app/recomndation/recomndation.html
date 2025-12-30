@@ -1,0 +1,350 @@
+<div class="container-fluid px-4 py-4 dashboard-root" [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">Recommendation Stock</h4>
+    <button class="btn btn-primary" (click)="openModal()">+Add Recommendation</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger py-2">{{ errorMessage }}</div>
+
+  <div class="card table-card">
+    <div class="table-responsive table-wrap">
+      <table class="table table-borderless align-middle mb-0 custom-table">
+        <thead class="table-head">
+          <tr class="header-row" style="z-index: 100;">
+            <th>SR.</th>
+            <th>O</th>
+            <th>H</th>
+            <th>L</th>
+            <th>C</th>
+            <th>DATE</th>
+            <th>RECOMMENDED PRICE</th>
+            <th>PRICE PATTERN</th>
+            <th>TICKER</th>
+            <th>PERIODICITY</th>
+            <th>CURRENT MARKET PRICE</th>
+            <th>STOPLOSS</th>
+            <th>TARGET</th>
+            <th>TARGET DAYS</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+          <tr class="filter-row">
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th>
+              <input type="date" class="form-control form-control-sm" [(ngModel)]="dateFilter"
+                (change)="applyFilters()" />
+            </th>
+            <th></th>
+            <th></th>
+            <th>
+              <input type="text" class="form-control form-control-sm" placeholder="Filter by ticker"
+                [(ngModel)]="tickerFilter" (input)="applyFilters()" />
+            </th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let r of rows; let i = index" [ngClass]="{
+                'alt-pink': i % 5 === 0, 
+                'alt-lilac': i % 5 === 1,
+                'alt-blue': i % 5 === 2,
+                'alt-green': i % 5 === 3,
+                'alt-yellow': i % 5 === 4
+              }">
+            <td class="small fw-semibold text-center">
+              {{ i + 1 }}
+            </td>
+            <td class="small">{{ r.open !== null ? (r.open | number:'1.0-2') : '-' }}</td>
+            <td class="small">{{ r.high !== null ? (r.high | number:'1.0-2') : '-' }}</td>
+            <td class="small">{{ r.low !== null ? (r.low | number:'1.0-2') : '-' }}</td>
+            <td class="small">{{ r.close !== null ? (r.close | number:'1.0-2') : '-' }}</td>
+            <td class="small date-cell">{{ r.date }}</td>
+            <td class="small">{{ r.recommendedPrice | number:'1.0-2' }}</td>
+            <td class="small">{{ r.pricePattern }}</td>
+            <td class="fw-semibold">{{ r.ticker }}</td>
+            <td class="small">{{ r.periodicity }}</td>
+            <td class="small">{{ r.currentMarketPrice !== null ? (r.currentMarketPrice | number:'1.0-2') : '-' }}</td>
+            <td class="small">{{ r.stoploss | number:'1.0-2' }}</td>
+            <td class="small">{{ r.target | number:'1.0-2' }}</td>
+            <td class="small">{{ r.targetDays }}</td>
+            <td class="small">{{ r.status }}</td>
+            <td class="small">
+              <button class="btn btn-success btn-sm" (click)="openAddStockModal(r)">Buy</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="rows.length === 0">
+            <td colspan="15" class="text-center py-4 text-muted">
+              No data found for these filters
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Popup Form -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="modal-header-custom">
+        <h3 class="modal-title">Recommendation</h3>
+        <button class="close-btn" (click)="closeModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body-custom">
+        <form class="recommendation-form">
+          <!-- Row 1: Stock Name & Ticker -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticker">Stock Ticker</label>
+              <div class="position-relative">
+                <input type="text" id="ticker" class="form-control-custom"
+                  placeholder="Type to search ticker (e.g. TCS)" [(ngModel)]="recommendationForm.ticker"
+                  (click)="onRecommendationTickerInput()" (input)="onRecommendationTickerInput()" name="ticker" />
+
+                <div class="position-absolute bg-white shadow rounded mt-1 w-100" style="z-index: 100;"
+                  *ngIf="showTickerDropdown && tickerSuggestionsForRecommendation.length">
+                  <div class="p-2 small" *ngFor="let t of tickerSuggestionsForRecommendation"
+                    (click)="selectRecommendationTicker(t)" style="cursor: pointer;">
+                    <strong>{{ t.ticker }}</strong> - {{ t.companyName }}
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="companyName">Company Name</label>
+              <div class="position-relative">
+                <input type="text" id="companyName" class="form-control-custom" placeholder="Type to search company"
+                  [(ngModel)]="recommendationForm.companyName" name="companyName"
+                  (click)="onRecommendationCompanyInput()" (input)="onRecommendationCompanyInput()" />
+
+                <div class="position-absolute bg-white shadow rounded mt-1 w-100" style="z-index: 100;"
+                  *ngIf="showCompanyDropdown && companySuggestionsForRecommendation.length">
+                  <div class="p-2 small" *ngFor="let c of companySuggestionsForRecommendation"
+                    (click)="selectRecommendationCompany(c)" style="cursor: pointer;">
+                    {{ c.companyName }} - <strong>{{ c.ticker }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="recommendedPrice">Recommended Price (INR)</label>
+              <div class="input-with-icon">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="recommendedPrice" class="form-control-custom with-currency" placeholder="0.00"
+                  step="0.01" [(ngModel)]="recommendationForm.recommendedPrice" name="recommendedPrice">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="target">Target (INR)</label>
+              <div class="input-with-icon">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="target" class="form-control-custom with-currency" placeholder="0.00"
+                  step="0.01" [(ngModel)]="recommendationForm.target" name="target">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stoploss">Stop Loss (INR)</label>
+              <div class="input-with-icon">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="stoploss" class="form-control-custom with-currency"
+                  placeholder="Enter stop loss price" step="0.01" [(ngModel)]="recommendationForm.stoploss"
+                  name="stoploss">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="targetDays">Target Days</label>
+              <input type="number" id="targetDays" class="form-control-custom" placeholder="Enter target days"
+                [(ngModel)]="recommendationForm.targetDays" name="targetDays">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="periodicity">Periodicity</label>
+              <select id="periodicity" class="form-control-custom" [(ngModel)]="recommendationForm.periodicity"
+                name="periodicity">
+                <option value="DAILY">DAILY</option>
+                <option value="WEEKLY">WEEKLY</option>
+                <option value="MONTHLY">MONTHLY</option>
+              </select>
+
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" class="form-control-custom" [(ngModel)]="recommendationForm.date"
+                name="date">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="pricePattern">Price Pattern</label>
+              <input type="text" id="pricePattern" class="form-control-custom" placeholder="Cup and Handle Breakout"
+                [(ngModel)]="recommendationForm.pricePattern" name="pricePattern">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer-custom">
+        <button type="button" class="btn-back" (click)="closeModal()">Back</button>
+        <button type="submit" class="btn-submit" (click)="submitForm()">
+          {{ savingRecommendation ? 'Saving...' : 'Submit Recommendation Entry' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========= ADD STOCK MODAL ========= -->
+  <div class="custom-modal-backdrop" *ngIf="isAddStockOpen">
+    <div class="custom-modal-wrapper">
+      <div class="custom-modal-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">New Stock Entry</h5>
+          <button type="button" class="btn-close" aria-label="Close" (click)="closeAddStockModal()"></button>
+        </div>
+
+        <form (ngSubmit)="submitStockEntry()" #stockForm="ngForm">
+          <div class="row g-3">
+
+            <div class="col-md-6 select-customer">
+              <label class="form-label small">Select Customer</label>
+              <div class="position-relative">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </span>
+                  <input type="text" class="form-control" name="customerName" [(ngModel)]="customerSearch"
+                    (input)="onCustomerSearchChange()" (focus)="openCustomerDropdown()"
+                    placeholder="Type customer name">
+                </div>
+                <div class="position-absolute bg-white shadow rounded w-100 mt-1" *ngIf="showCustomerDropdownForStock">
+                  <div class="p-2 small" *ngFor="let c of filteredCustomersForStock" (click)="selectCustomerForStock(c)"
+                    style="cursor: pointer;">
+                    {{ c.customerName }}
+                  </div>
+                  <div class="p-2 small text-muted" *ngIf="filteredCustomersForStock.length === 0">
+                    No customer found
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Select Stock Ticker</label>
+              <div class="position-relative">
+                <input type="text" class="form-control" name="ticker" [(ngModel)]="stockEntry.ticker"
+                  (input)="onStockTickerInput()" placeholder="Type ticker or company" readonly>
+                <div class="position-absolute bg-white shadow rounded w-100 mt-1"
+                  *ngIf="tickerSuggestionsForStock.length && stockEntry.ticker">
+                  <!-- <div class="p-2 small" *ngFor="let t of tickerSuggestionsForStock"
+                    (click)="selectStockTicker(t)" style="cursor: pointer;">
+                    <strong>{{ t.ticker }}</strong> - {{ t.companyName }}
+                  </div> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Company Name</label>
+              <input type="text" class="form-control" name="companyName" [(ngModel)]="stockEntry.companyName"
+                placeholder="Company name" readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Purchase Date</label>
+              <input type="date" class="form-control" name="purchaseDate" [(ngModel)]="stockEntry.purchaseDate">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Purchase Price (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" name="purchasePrice" [(ngModel)]="stockEntry.purchasePrice"
+                  placeholder="0.00" min="0" step="0.01">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Quantity Purchased</label>
+              <input type="number" class="form-control" name="quantityPurchased"
+                [(ngModel)]="stockEntry.quantityPurchased" placeholder="Enter quantity" min="1" step="1">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Target Price (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" name="targetPrice" [(ngModel)]="stockEntry.targetPrice"
+                  placeholder="0.00" min="0" step="0.01">
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label small">Target Days</label>
+              <input type="number" class="form-control" name="targetDays" [(ngModel)]="stockEntry.targetDays"
+                placeholder="Enter target days" min="1" step="1">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label small">Stop Loss (INR)</label>
+              <div class="input-group">
+                <span class="input-group-text">₹</span>
+                <input type="number" class="form-control" name="stopLoss" [(ngModel)]="stockEntry.stopLoss"
+                  placeholder="Enter stop loss price" min="0" step="0.01">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <button type="button" class="btn btn-outline-secondary px-4" (click)="closeAddStockModal()">
+              Back
+            </button>
+
+            <button type="submit" class="btn btn-primary px-4" [disabled]="savingStock">
+              {{ savingStock ? 'Saving...' : 'Submit Stock Entry' }}
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

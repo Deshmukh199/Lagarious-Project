@@ -1,0 +1,110 @@
+<div class="container-fluid px-4 py-4 dashboard-root" [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h4 class="mb-0">Customer Information</h4>
+      <small class="text-muted" *ngIf="!loading">
+        Showing {{ filteredCustomers.length }} of {{ customers.length }} customer{{ customers.length !== 1 ? 's' : '' }}
+      </small>
+    </div>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-responsive table-wrap">
+      <table class="table table-borderless align-middle mb-0 custom-table">
+        <thead class="table-head">
+          <tr class="header-row" style="z-index: 100;">
+            <th>SR.</th>
+            <th>CUSTOMER NAME</th>
+            <th>AMOUNT INVESTED</th>
+            <th>CURRENT VALUE</th>
+            <th>OVERALL P/L</th>
+            <th>REPORT & DASHBOARD</th>
+          </tr>
+
+          <tr class="filter-row">
+            <!-- SR. column: empty -->
+            <th></th>
+          
+            <!-- ✅ Customer Name filter -->
+            <th>
+              <div class="d-flex align-items-center gap-2">
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  placeholder="Filter by name"
+                  [(ngModel)]="customerFilter"
+                  (input)="applyFilters()"
+                />
+                <button
+                  *ngIf="customerFilter"
+                  class="btn btn-sm btn-outline-secondary"
+                  (click)="clearFilter()"
+                  title="Clear filter"
+                  style="white-space: nowrap;"
+                >
+                  Clear
+                </button>
+              </div>
+            </th>
+          
+            <!-- Other columns: empty -->
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+          
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let c of filteredCustomers; let i = index" [ngClass]="{
+                'alt-pink': i % 5 === 0,
+                'alt-lilac': i % 5 === 1,
+                'alt-blue': i % 5 === 2,
+                'alt-green': i % 5 === 3,
+                'alt-yellow': i % 5 === 4
+              }">
+               <td class="small fw-semibold text-center">
+                {{ i + 1 }}
+              </td>
+
+
+            <td class="col-customer fw-semibold small" (click)="showCustomerPortfolio(c)"
+              style="cursor: pointer; color: #0d6efd; text-decoration: underline;">
+              {{ c.customerName }}
+            </td>
+            <td class="small">{{ c.amountInvestedINR | number:'1.0-2' }}</td>
+            <td class="small">{{ c.currentInvestedValue | number:'1.0-2' }}</td>
+            <td class="small" [ngClass]="{
+                'text-success': (c.currentInvestedValue - c.amountInvestedINR) > 0,
+                'text-danger': (c.currentInvestedValue - c.amountInvestedINR) < 0
+              }">
+              {{ (c.currentInvestedValue - c.amountInvestedINR) | number:'1.0-2' }}
+            </td>
+            <td class="small">
+             <button
+  class="btn btn-sm btn-outline-primary"
+  (click)="downloadReport(c)">
+  Download
+</button>
+
+            </td>
+          </tr>
+
+          <tr *ngIf="!loading && filteredCustomers.length === 0">
+            <td colspan="5" class="text-center py-4 text-muted">
+              No customer found for this name
+            </td>
+          </tr>
+          <tr *ngIf="loading">
+            <td colspan="5" class="text-center py-4 text-muted">
+              Loading customers...
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

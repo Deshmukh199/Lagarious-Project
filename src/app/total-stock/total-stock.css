@@ -1,0 +1,53 @@
+/* Specific Column Sizing for Total Stock Table */
+.custom-table thead .header-row th:first-child,
+.custom-table tbody td:first-child {
+  width: 60px;
+}
+
+.custom-table thead .header-row th.col-customer,
+.custom-table tbody td.col-customer {
+  min-width: 140px;
+  font-weight: 600;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix for filter dropdown being clipped in header */
+th.col-customer {
+  overflow: visible !important;
+}
+
+/* Filter Dropdown Animation */
+.filter-dropdown {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.15s ease-out;
+  background: #fff;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark Mode Filter Dropdown */
+body.dark-mode .filter-dropdown {
+  background-color: var(--bg-card) !important;
+  border-color: var(--table-border-color);
+  color: var(--text-main);
+}
+
+body.dark-mode .filter-item:hover {
+  background-color: #333;
+  color: #fff;
+}

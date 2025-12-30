@@ -1,0 +1,122 @@
+<div class="container-fluid px-4 py-4 dashboard-root" [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+  <!-- page title -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">Total Stock</h4>
+  </div>
+
+  <!-- table card -->
+  <div class="card table-card">
+    <div class="table-responsive table-wrap">
+      <table class="table table-borderless align-middle mb-0 custom-table">
+        <thead class="table-head">
+          <tr class="header-row">
+            <th>SR.</th>
+            <th>STOCK ID</th>
+            <th>COMPANY NAME</th>
+            <th>TICKER</th>
+            <th>LOT</th>
+            <th>PURCHASE DATE</th>
+            <th>TOTAL QUANTITY</th>
+            <th>PURCHASE PRICE</th>
+            <th>VALUE INVESTED</th>
+            <th>CURRENT VALUE</th>
+            <th>PROFIT & LOSS</th>
+          </tr>
+          <tr class="filter-row">
+            <th></th>
+            <th></th>
+            <th>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Filter by company"
+                [(ngModel)]="companyFilter"
+                (input)="applyFilters()"
+              />
+            </th>
+            <th>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                placeholder="Filter by ticker"
+                [(ngModel)]="tickerFilter"
+                (input)="applyFilters()"
+              />
+            </th>
+            <th></th>
+            <th>
+              <input
+                type="date"
+                class="form-control form-control-sm"
+                [(ngModel)]="dateFilter"
+                (change)="applyFilters()"
+              />
+            </th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let r of rows; let i = index" [ngClass]="{
+                'alt-pink': i % 5 === 0,
+                'alt-lilac': i % 5 === 1,
+                'alt-blue': i % 5 === 2,
+                'alt-green': i % 5 === 3,
+                'alt-yellow': i % 5 === 4
+              }">
+
+            <td class="text-muted small">{{ i + 1 }}</td>
+            <td class="fw-semibold">{{ r.stockId }}</td>
+            <td class="small">{{ r.companyName }}</td>
+            <td class="small">{{ r.ticker }}</td>
+            <td class="small">{{ r.lot }}</td>
+            <td class="small">{{ r.purchaseDate }}</td>
+            <!-- From StockManagerEntry JSON: totalQuantity & purchasePrice -->
+            <td class="small">{{ r.totalQuantity }}</td>
+            <td class="small">{{ r.purchasePrice | number:'1.0-2' }}</td>
+            <td class="small">{{ (r.totalQuantity * r.purchasePrice) | number:'1.0-2' }}</td>
+            <td class="small">
+              {{ r.latestPrice !== null ? (r.latestPrice * r.totalQuantity) : '-' }}
+            </td>
+            <td
+              class="small"
+              [ngClass]="{
+                'text-success':
+                  r.latestPrice !== null &&
+                  (r.latestPrice * r.totalQuantity - r.purchasePrice * r.totalQuantity) > 0,
+                'text-danger':
+                  r.latestPrice !== null &&
+                  (r.latestPrice * r.totalQuantity - r.purchasePrice * r.totalQuantity) < 0
+              }"
+            >
+              {{
+                r.latestPrice !== null
+                  ? (r.latestPrice * r.totalQuantity - r.purchasePrice * r.totalQuantity)
+                  : '-'
+              }}
+            </td>
+          </tr>
+
+
+          <!-- No Data Handling -->
+          <tr *ngIf="rows.length === 0 && !loading">
+            <td colspan="11" class="text-center py-4 text-muted">
+              No customer found for this name
+            </td>
+          </tr>
+          <tr *ngIf="loading">
+            <td colspan="11" class="text-center py-4 text-muted">
+              Loading total stock data...
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

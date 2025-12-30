@@ -1,1 +1,49 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Global dark mode styles */
+body {
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+body.dark-mode {
+    background-color: #121212 !important;
+    color: #e0e0e0 !important;
+}
+
+html {
+    background-color: #ffffff;
+}
+
+html body.dark-mode {
+    background-color: #121212 !important;
+}
+
+/* Global Profit/Loss colors - ensure they work in dark mode */
+.dark-mode .text-success,
+body.dark-mode .text-success,
+.dashboard-root.dark-mode .text-success,
+.topbar-root.dark-mode .text-success {
+    color: #4ade80 !important;
+    font-weight: 600;
+}
+
+.dark-mode .text-danger,
+body.dark-mode .text-danger,
+.dashboard-root.dark-mode .text-danger,
+.topbar-root.dark-mode .text-danger {
+    color: #f87171 !important;
+    font-weight: 600;
+}
+
+/* Light mode profit/loss colors */
+.text-success {
+    color: #28a745 !important;
+    font-weight: 600;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+    font-weight: 600;
+}

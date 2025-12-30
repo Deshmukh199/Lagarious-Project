@@ -1,0 +1,496 @@
+<!-- dashboard.component.html -->
+<div class="container-fluid py-3 px-4 topbar-root" [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+  <!-- Top Row: Unified Flex Container -->
+  <div class="d-flex align-items-center gap-4 mb-4">
+
+    <!-- LEFT SIDE: Logo -->
+    <div class="logo-container brand"  (click)="onLogoClick()" routerLink="/recomndation">
+      <!-- <div class="brand-icon">
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Stock<span class="accent">Pro</span></span>
+        <span class="brand-tag">Analytics Dashboard</span>
+      </div> -->
+      <!-- <img src="logo.png" class="logo-img" alt=""> -->
+
+      <img
+  [src]="themeService.isDarkMode() ? 'logo-dark.png' : 'logo.png'"
+  class="logo-img"
+  alt="Logo"
+/>
+
+    </div>
+
+    <!-- RIGHT SIDE: Bell + User Profile -->
+    <div class="d-flex align-items-center gap-4 ms-auto">
+
+      <!-- Theme Toggle -->
+      <div class="theme-toggle fs-4" (click)="themeService.toggleDarkMode()" style="cursor: pointer;">
+        <i class="fa-solid" [ngClass]="themeService.isDarkMode() ? 'fa-sun text-light' : 'fa-moon text-dark'"></i>
+      </div>
+
+      <!-- 🔔 Bell Icon -->
+<div class="icon fs-4 position-relative"
+     (click)="toggleNotification()"
+
+      style="cursor: pointer;">
+ 
+
+        <!-- Dynamic Count Badge -->
+        <span class="notification-badge" *ngIf="notificationCount > 0">
+          {{ notificationCount }}
+        </span>
+
+        <i class="fa-solid fa-bell" [ngClass]="{
+         'text-light': themeService.isDarkMode(),
+         'text-dark': !themeService.isDarkMode(),
+         'bell-ringing': isNotificationOpen
+       }"></i>
+
+        <!--  Notification Dropdown -->
+        <div class="notification-dropdown shadow-lg rounded"
+     *ngIf="isNotificationOpen"
+     (click)="$event.stopPropagation()">
+
+
+          <div class="notify-header p-3 border-bottom d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-bold">Notifications</h6>
+            <button class="btn-close small" (click)="closeNotification(); $event.stopPropagation()"></button>
+          </div>
+
+          <div class="notify-body p-0">
+
+            <!-- Section 1: Recommendations -->
+            <!-- Section 1: Target Achieved -->
+            <div class="p-3 border-bottom">
+              <h6 class="small text-muted fw-bold mb-2 text-uppercase text-success">
+                Latest Target Achieved
+              </h6>
+
+              <div *ngFor="let item of achievedTargets"
+                class="d-flex justify-content-between align-items-center mb-2 last-no-mb">
+                <span class="small fw-semibold">{{ item.stockName }}</span>
+                <span class="badge bg-success small">
+                  Target: {{ item.target }}
+                </span>
+              </div>
+
+              <div *ngIf="achievedTargets.length === 0" class="small text-muted fst-italic">
+                No targets achieved yet.
+              </div>
+            </div>
+
+
+            <!-- Section 2: Stop Loss -->
+            <div class="p-3">
+              <h6 class="small text-muted fw-bold mb-2 text-uppercase text-danger">
+                Today's Stop Loss Triggered
+              </h6>
+
+              <div *ngFor="let item of todaysStopLosses"
+                class="d-flex justify-content-between align-items-center mb-2 last-no-mb">
+                <span class="small fw-semibold">{{ item.stockName }}</span>
+                <span class="badge bg-danger small">
+                  SL: {{ item.stopLoss }}
+                </span>
+              </div>
+
+              <div *ngIf="todaysStopLosses.length === 0" class="small text-muted fst-italic">
+                No stop loss triggered today.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- User Profile -->
+    <!-- User Profile Dropdown -->
+    <div class="position-relative user-menu" (click)="toggleUserMenu()">
+      <div class="d-flex align-items-center gap-3 user-block cursor-pointer">
+        <div class="avatar-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+          <!-- <div class="fw-bold user-name">Shreya Sinha</div> -->
+          <div class="small style">Admin</div>
+        </div>
+        <i class="fa-solid fa-chevron-down small ms-1"></i>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="user-dropdown shadow-lg rounded" *ngIf="isUserMenuOpen" (click)="$event.stopPropagation()">
+        <!-- <button class="dropdown-item" routerLink="/profile">
+      <i class="fa-solid fa-id-badge me-2"></i> Profile
+    </button> -->
+        <button class="dropdown-item text-danger" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<!-- STATS + BUTTONS -->
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-3" style="margin-left: 20px;">
+
+  <!-- Left Stats Section -->
+  <div class="d-flex align-items-center gap-3 stats-wrap">
+
+    <!-- 1. Total Stocks -->
+    <div class="stat-card stat-blue cursor-pointer" routerLink="stock-acheived" routerLinkActive="active-stat">
+      <div class="stat-count">{{ stocksAchievedCount }}</div>
+      <div class="stat-label">Stocks Acheive Target</div>
+    </div>
+
+    <!-- 2. Sold Stocks -->
+    <div class="stat-card stat-red cursor-pointer" routerLink="stop-loss" routerLinkActive="active-stat">
+      <div class="stat-count">{{ stocksToBeSoldCount }}</div>
+      <div class="stat-label">Stocks to Be Sold</div>
+    </div>
+
+    <!-- 3. Customer Data -->
+    <div class="stat-card stat-light cursor-pointer" routerLink="cutomerdata" routerLinkActive="active-stat">
+      <div class="stat-count">{{ customerDataCount }}</div>
+      <div class="stat-label">Customer Data</div>
+    </div>
+
+    <!-- 4. Held Stocks -->
+    <div class="stat-card stat-green cursor-pointer" routerLink="hold-stock" routerLinkActive="active-stat">
+      <div class="stat-count">{{ heldStocksCount }}</div>
+      <div class="stat-label">Held Stocks</div>
+    </div>
+
+  </div>
+
+  <!-- Right Buttons -->
+  <div class="d-flex align-items-center gap-2 actions">
+
+    <div class="d-flex align-items-center gap-2 actions">
+      <button class="btn btn-primary btn-sm" (click)="openAddCustomerModal()" style="margin-right: 50px;">Add
+        Customer</button>
+      <!-- <button class="btn btn-primary btn-sm" (click)="openAddStockModal()">Add Stock</button> -->
+      <!-- <button class="btn btn-primary btn-sm" routerLink="recomndation"
+          routerLinkActive="active-stat ">Recommendation</button> -->
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="mt-0 w-100">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- ========= ADD STOCK MODAL ========= -->
+<!-- COMMENTED OUT - Add Stock Modal
+<div class="custom-modal-backdrop" *ngIf="isAddStockOpen">
+  <div class="custom-modal-wrapper">
+    <div class="custom-modal-card">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">New Stock Entry</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeAddStockModal()"></button>
+      </div>
+
+      <form (ngSubmit)="submitStockEntry()" #stockForm="ngForm">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label small">Select Customer</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input type="text" class="form-control" name="customer" [(ngModel)]="stockEntry.customer"
+                placeholder="Search customer">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Select Stock Ticker</label>
+            <input type="text" class="form-control" name="ticker" [(ngModel)]="stockEntry.ticker"
+              placeholder="Enter stock ticker (e.g. TCS)">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Company Name</label>
+            <input type="text" class="form-control" name="companyName" [(ngModel)]="stockEntry.companyName"
+              placeholder="Enter company name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Purchase Date</label>
+            <input type="date" class="form-control" name="purchaseDate" [(ngModel)]="stockEntry.purchaseDate">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Purchase Price (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="purchasePrice" [(ngModel)]="stockEntry.purchasePrice"
+                placeholder="0.00" min="0" step="0.01">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Quantity Purchased</label>
+            <input type="number" class="form-control" name="quantity" [(ngModel)]="stockEntry.quantity"
+              placeholder="Enter quantity" min="1" step="1">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Target Price (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="targetPrice" [(ngModel)]="stockEntry.targetPrice"
+                placeholder="0.00" min="0" step="0.01">
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small">Target Days</label>
+            <input type="number" class="form-control" name="targetDays" [(ngModel)]="stockEntry.targetDays"
+              placeholder="Enter target days" min="1" step="1">
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small">Stop Loss (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="stopLoss" [(ngModel)]="stockEntry.stopLoss"
+                placeholder="Enter stop loss price" min="0" step="0.01">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <button type="button" class="btn btn-outline-secondary px-4" (click)="closeAddStockModal()">
+            Back
+          </button>
+
+          <button type="submit" class="btn btn-primary px-4">
+            Submit Stock Entry
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+-->
+
+
+
+
+
+<!-- ========= ADD CUSTOMER MODAL ========= -->
+<div class="custom-modal-backdrop"
+     *ngIf="isAddCustomerOpen"
+     [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+  <div class="custom-modal-wrapper">
+    <div class="custom-modal-card">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Add New Customer</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="closeAddCustomerModal()"></button>
+      </div>
+
+      <form (ngSubmit)="submitCustomer()" #customerForm="ngForm">
+        <div class="row g-3">
+
+          <!-- Full Name -->
+          <div class="col-md-6">
+            <label class="form-label small">Full Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="customerName" [(ngModel)]="customer.customerName"
+              placeholder="Enter full name" required>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="col-md-6">
+            <label class="form-label small">Date of Birth <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" name="dob" [(ngModel)]="customer.dob" required>
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6">
+            <label class="form-label small">Gender <span class="text-danger">*</span></label>
+            <select class="form-select" name="gender" [(ngModel)]="customer.gender" required>
+              <option value="" disabled selected>Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Contact Number -->
+          <div class="col-md-6">
+            <label class="form-label small">Contact Number <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control" name="contactNumber" [(ngModel)]="customer.contactNumber"
+              placeholder="Enter contact number" required>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label class="form-label small">Email <span class="text-danger">*</span></label>
+            <input type="email" class="form-control" name="email" [(ngModel)]="customer.email"
+              placeholder="Enter email address" required>
+          </div>
+
+          <!-- Country -->
+          <div class="col-md-6">
+            <label class="form-label small">Country <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" name="country" [(ngModel)]="customer.country"
+              placeholder="Enter country" required>
+          </div>
+
+          <!-- State -->
+          <div class="col-md-6">
+            <label class="form-label small">State <span class="text-danger">*</span></label>
+            <select class="form-select" name="state" [(ngModel)]="customer.state" required>
+              <option value="" disabled selected>Select state</option>
+              <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Messages -->
+        <div class="mt-3">
+          <div *ngIf="customerSuccess" class="alert alert-success py-2 mb-2">{{ customerSuccess }}</div>
+          <div *ngIf="customerError" class="alert alert-danger py-2 mb-2">{{ customerError }}</div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <button type="button" class="btn btn-outline-secondary px-4" (click)="closeAddCustomerModal()">
+            Back
+          </button>
+
+          <button type="submit" class="btn btn-primary px-4" [disabled]="savingCustomer">
+            {{ savingCustomer ? 'Saving...' : 'Add Customer' }}
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========= ADD RECOMMENDATION MODAL ========= -->
+<div class="custom-modal-backdrop"
+     *ngIf="isAddRecommendationOpen"
+     [ngClass]="{'dark-mode': themeService.isDarkMode()}">
+
+
+
+  <div class="custom-modal-wrapper">
+    <div class="custom-modal-card">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Add Recommendation</h5>
+        <button type="button" class="btn-close" (click)="closeAddRecommendationModal()"></button>
+      </div>
+
+      <form (ngSubmit)="submitRecommendation()" #recommendForm="ngForm">
+        <div class="row g-3">
+
+          <!-- Stock Name -->
+          <div class="col-md-6">
+            <label class="form-label small">Stock Name</label>
+            <input type="text" class="form-control" name="stockName" [(ngModel)]="recommend.stockName"
+              placeholder="Enter stock name">
+          </div>
+
+          <!-- Ticker -->
+          <div class="col-md-6">
+            <label class="form-label small">Ticker</label>
+            <input type="text" class="form-control" name="ticker" [(ngModel)]="recommend.ticker"
+              placeholder="Enter stock ticker">
+          </div>
+
+          <!-- Company Name -->
+          <div class="col-12">
+            <label class="form-label small">Company Name</label>
+            <input type="text" class="form-control" name="companyName" [(ngModel)]="recommend.companyName"
+              placeholder="Enter company name">
+          </div>
+
+          <!-- Date -->
+          <div class="col-md-6">
+            <label class="form-label small">Date</label>
+            <input type="date" class="form-control" name="date" [(ngModel)]="recommend.date">
+          </div>
+
+          <!-- Target Price -->
+          <div class="col-md-6">
+            <label class="form-label small">Target Price (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="targetPrice" [(ngModel)]="recommend.targetPrice"
+                placeholder="0.00" min="0" step="0.01">
+            </div>
+          </div>
+
+          <!-- Current Market Price -->
+          <div class="col-md-6">
+            <label class="form-label small">Current Market Price (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="marketPrice" [(ngModel)]="recommend.marketPrice"
+                placeholder="0.00" min="0" step="0.01">
+            </div>
+          </div>
+
+          <!-- Periodicity -->
+          <div class="col-md-6">
+            <label class="form-label small">Periodicity</label>
+            <select class="form-select" name="periodicity" [(ngModel)]="recommend.periodicity">
+              <option value="Short Term">Short Term</option>
+              <option value="Mid Term">Mid Term</option>
+              <option value="Long Term">Long Term</option>
+            </select>
+          </div>
+
+          <!-- Target Days -->
+          <div class="col-md-6">
+            <label class="form-label small">Target Days</label>
+            <input type="number" class="form-control" name="targetDays" [(ngModel)]="recommend.targetDays"
+              placeholder="Enter target days" min="1" step="1">
+          </div>
+
+          <!-- Stop Loss -->
+          <div class="col-md-6">
+            <label class="form-label small">Stop Loss (INR)</label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" class="form-control" name="stopLoss" [(ngModel)]="recommend.stopLoss"
+                placeholder="Enter stop loss price" min="0" step="0.01">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <button type="button" class="btn btn-outline-secondary px-4" (click)="closeAddRecommendationModal()">
+            Back
+          </button>
+
+          <button type="submit" class="btn btn-primary px-4">SUBMIT</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="login-container d-flex ">
+
+  <!-- LEFT SIDE -->
+  <div class="left-panel d-flex align-items-center">
+    <div class="form-box justify-content-center" style="padding: 10px;" >
+      <!-- Added Logo -->
+      <div class="mb-3 d-flex"  >
+          <img src="logo.png" class="logo-img" alt="" >
+      </div>
+        
+      <h1 class="title">Welcome Back <span class="wave">👋</span></h1>
+
+
+      <p class="subtitle">
+        Today is a new day. It's your day. You shape it.
+        <br class="d-none d-sm-block">
+        Sign in to start managing your projects.
+      </p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <label class="form-label">Username</label>
+        <input type="text" formControlName="username" class="form-control custom-input" placeholder="Enter your username">
+
+        <label class="form-label mt-3">Password</label>
+        <input type="password" formControlName="password" class="form-control custom-input"
+          placeholder="Enter your password">
+
+        <div class="text-end mt-1">
+          <a class="forgot-link" href="#">Forgot Password?</a>
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3" role="alert">
+          {{ errorMessage }}
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4 py-2" [disabled]="submitting">
+          <span *ngIf="!submitting">Sign in</span>
+          <span *ngIf="submitting">Signing in...</span>
+        </button>
+
+      </form>
+
+      <div class="powerd-footer">
+      <p class="powered"> Powerd By </p>
+        <img src="/dark-logo.png" alt="Atman Logo" class="powered-logo">
+       </div>
+    
+
+
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE IMAGE -->
+  <div class="right-panel d-none d-lg-block">
+    <img src="Login Art.svg" class="bg-image">
+    <div class="img-overlay"></div>
+  </div>
+
+</div>

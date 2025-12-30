@@ -1,0 +1,377 @@
+/* =========================================
+   GLOBAL CSS VARIABLES & THEME SYSTEM
+   ========================================= */
+
+:root {
+    /* Color Palette - Light Mode (Default) */
+    --bg-body: #f7f9fb;
+    --bg-card: #ffffff;
+    --text-main: #24303a;
+    --text-muted: #6c757d;
+    --text-header: #0f1724;
+
+    /* Table Specifics */
+    --table-bg: #ffffff;
+    --table-border-color: rgba(0, 0, 0, 0.06);
+    --table-head-bg: #ffffff;
+    --table-head-text: #000000;
+    --table-row-hover: rgba(0, 0, 0, 0.03);
+    --table-cell-text: #334155;
+
+    /* Filter/Input Specifics */
+    --input-bg: #ffffff;
+    --input-border: #ced4da;
+    --input-text: #000000;
+    --input-placeholder: #6c757d;
+    --input-focus-border: #6366f1;
+    --input-focus-shadow: rgba(99, 102, 241, 0.1);
+
+    /* Status Colors */
+    --color-success: #198754;
+    --color-danger: #dc3545;
+
+    /* Alternating Row Colors (Light) */
+    --row-alt-1: rgba(245, 240, 255, 0.7);
+    /* Pink-ish */
+    --row-alt-2: rgba(242, 245, 255, 0.6);
+    /* Lilac-ish */
+    --row-alt-3: rgba(238, 249, 255, 0.5);
+    /* Blue-ish */
+    --row-alt-4: rgba(226, 255, 230, 0.6);
+    /* Green-ish */
+    --row-alt-5: rgba(255, 250, 224, 0.6);
+    /* Yellow-ish */
+
+    /* Layout */
+    --card-radius: 12px;
+    --shadow-card: 0 8px 30px rgba(40, 50, 70, 0.04);
+}
+
+/* =========================================
+   DARK MODE (BLACK THEME) OVERRIDES
+   ========================================= */
+body.dark-mode {
+    /* Color Palette - Dark Mode */
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #b0b0b0;
+    --text-header: #ffffff;
+
+    /* Table Specifics */
+    --table-bg: #1e1e1e;
+    --table-border-color: #333333;
+    --table-head-bg: #1e1e1e;
+    /* Keep dark header in dark mode, or make it slightly lighter */
+    --table-head-text: #ffffff;
+    --table-row-hover: #333333;
+    --table-cell-text: #d0d0d0;
+
+    /* Filter/Input Specifics */
+    --input-bg: #2c2c2c;
+    --input-border: #444444;
+    --input-text: #ffffff;
+    --input-placeholder: #888888;
+    --input-focus-border: #6366f1;
+    --input-focus-shadow: rgba(99, 102, 241, 0.2);
+
+    /* Status Colors */
+    --color-success: #4ade80;
+    --color-danger: #f87171;
+
+    /* Alternating Row Colors (Dark - Subtle transparency) */
+    --row-alt-1: rgba(245, 12, 160, 0.05);
+    --row-alt-2: rgba(132, 150, 255, 0.05);
+    --row-alt-3: rgba(30, 152, 252, 0.05);
+    --row-alt-4: rgba(30, 252, 67, 0.05);
+    --row-alt-5: rgba(255, 226, 61, 0.05);
+
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Base Body Styles */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Roboto', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* =========================================
+   GLOBAL UTILITIES & TYPOGRAPHY
+   ========================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-header);
+    margin-bottom: 0.5rem;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.small {
+    font-size: 14px;
+}
+
+.fw-semibold {
+    font-weight: 600;
+}
+
+.text-success {
+    color: var(--color-success) !important;
+}
+
+.text-danger {
+    color: var(--color-danger) !important;
+}
+
+
+/* =========================================
+   GLOBAL COMPONENT: TABLE CARD
+   ========================================= */
+.dashboard-root {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.table-card {
+    background-color: var(--bg-card);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--table-border-color);
+    overflow: hidden;
+    margin: 8px auto 0;
+    width: 100%;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    max-height: 75vh;
+    /* reasonable default */
+    scrollbar-width: thin;
+    scrollbar-color: var(--input-focus-border) transparent;
+}
+
+/* Webkit Scrollbar for Table Wrap */
+.table-wrap::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #5d87ff, #49beff);
+    border-radius: 4px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4a75e6, #3aa8e6);
+}
+
+
+/* =========================================
+   GLOBAL COMPONENT: CUSTOM TABLE
+   ========================================= */
+.custom-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0 auto;
+}
+
+/* Header Cells */
+.custom-table thead th {
+    background-color: var(--table-head-bg);
+    color: var(--table-head-text);
+    border-bottom: 1px solid var(--table-border-color);
+    padding: 12px 16px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-align: center;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Filter Row (Specific Header Row) */
+.filter-row th {
+    /* Often we want a distinct look for the filter row - e.g. Black in Light mode, Dark Grey in Dark mode */
+    background-color: #000000;
+    /* Default black for contrast in headers as per original design */
+    color: #ffffff;
+    top: 45px;
+    /* Height of first header row approx */
+    z-index: 9;
+    padding: 8px 6px;
+}
+
+/* In Dark Mode, we might want the filter row to blend or stand out differently */
+body.dark-mode .filter-row th {
+    background-color: #2c2c2c;
+    /* Slightly lighter than bg-card */
+    border-bottom: 1px solid var(--table-border-color);
+}
+
+
+/* Body Rows */
+.custom-table tbody tr {
+    border-bottom: 1px solid var(--table-border-color);
+    height: 58px;
+    transition: background-color 0.15s;
+}
+
+.custom-table tbody tr:hover {
+    background-color: var(--table-row-hover) !important;
+}
+
+.custom-table td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--table-cell-text);
+    border-bottom: 1px solid var(--table-border-color);
+}
+
+/* Alternating Row Classes */
+.alt-pink {
+    background-color: var(--row-alt-1);
+}
+
+.alt-lilac {
+    background-color: var(--row-alt-2);
+}
+
+.alt-blue {
+    background-color: var(--row-alt-3);
+}
+
+.alt-green {
+    background-color: var(--row-alt-4);
+}
+
+.alt-yellow {
+    background-color: var(--row-alt-5);
+}
+
+
+/* =========================================
+   GLOBAL INPUTS & CONTROLS
+   ========================================= */
+input.form-control,
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-text);
+    border-radius: 8px;
+}
+
+input.form-control:focus,
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg);
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 3px var(--input-focus-shadow);
+    color: var(--input-text);
+}
+
+input::placeholder,
+.form-control::placeholder {
+    color: var(--input-placeholder);
+}
+
+/* Date Picker Icon Inversion for Dark Mode */
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* =========================================
+   GLOBAL COMPONENT: MODALS
+   ========================================= */
+.custom-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    backdrop-filter: blur(2px);
+}
+
+.custom-modal-wrapper {
+    background: var(--bg-card);
+    border-radius: var(--card-radius);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-modal-card {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--card-radius);
+    color: var(--text-main);
+}
+
+/* Modal Headers & Labels */
+.custom-modal-card h5 {
+    color: var(--text-header);
+    font-weight: 700 !important;
+}
+
+.custom-modal-card label,
+.custom-modal-card .form-label {
+    color: var(--text-header);
+    font-weight: 600 !important;
+}
+
+/* Modal Inputs are standard form-controls, covered by Global Inputs section 
+   BUT we may need specific dark mode tweaks if not covered
+*/
+
+/* Dark Mode Modal Overrides */
+body.dark-mode .custom-modal-backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+body.dark-mode .custom-modal-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--table-border-color);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Ensure Close Button is visible in Dark Mode */
+body.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Profit/Loss colors in DARK MODE */
+.dashboard-root.dark-mode td.text-success {
+  color: #4ade80 !important;  /* soft green */
+  font-weight: 600;
+}
+
+.dashboard-root.dark-mode td.text-danger {
+  color: #f87171 !important;  /* soft red */
+  font-weight: 600;
+}
